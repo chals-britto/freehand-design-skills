@@ -36,7 +36,10 @@ These came from review comments. Each has a reason, so apply the reason in cases
   - Dispute dockets (pages, nav, breadcrumb)
   - Disputes (the lines inside a docket)
   - Open · Escalated · Partly resolved · Resolved. "Settled" is not used; Utsav still has to confirm "Resolved".
-- **Status filters on list pages are tabs, with a count chip in each.** Same tab as the detail page (Details / Activity): 14/500, grey when off, dark with a 2px orange underline when on. Pills are no longer used for status (changed by Charles, Nov 3).
+- **Status filters on list pages are tabs, with a count chip in each.** Same tab as the detail page (Details / Activity): 14/500, grey when off, dark with a 2px orange underline when on. Pills are no longer used for first-level status (changed by Charles, Nov 3). The line under the tabs runs end to end.
+- **Three table looks, one table component** (Nov 28, 2026): **List** = full width (table edge to edge, page parts keep 24px). **Section** = outlined card with 24px padding left and right, never full width, also in sheets and pop-ups (component 29); its pager is the range plus numbered pages, 10 per page. **Compact** = 32px rows, no checkbox, pager or sort, inside an expanded row, widget or popover (component 30). Nested = Section + expandable rows.
+- **Second-level status is pills, not a second row of tabs** (component 28): Payments › Blocked invoices, or status inside a card. One pill always on; short labels, amounts in the tooltip.
+- **Keep production's line structure.** One-line content stays on one line and truncates with a tooltip; two-line cells only where production stacks lines.
 - **Links to other pages:** dark grey with a grey underline and a new-tab icon, opening a filtered list in a new tab. Never blue, never the icon alone.
 - **Money:** disputed or held amounts in red; resolved amounts in green only when above 0; every other amount neutral. Two decimals, with the currency code in small grey after.
 - **Rows per page:** 20 on list pages, 10 for lists inside a detail page.

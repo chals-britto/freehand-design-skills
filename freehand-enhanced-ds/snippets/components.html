@@ -34,7 +34,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:var(--fh
 .fh-ib .bdot{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--fh-brand);color:#fff;font:600 10px/16px var(--fh-font);font-style:normal;text-align:center}
 
 /* ---------- 2. Status tabs (list page status filter; same tab as detail pages) ---------- */
-.fh-tabs{display:flex;gap:20px;height:40px;padding:0 24px;margin-top:4px;border-bottom:1px solid var(--fh-divider)}
+.fh-tabs{display:flex;gap:20px;height:40px;padding:0 24px;margin-top:4px;box-shadow:inset 0 -1px 0 var(--fh-divider)}
 .fh-tab{display:inline-flex;align-items:center;gap:6px;height:var(--fh-h-tab);padding:0 2px;border:0;border-bottom:2px solid transparent;background:none;color:var(--fh-text-meta);font:500 var(--fh-fs-14)/1.45 var(--fh-font);cursor:pointer}
 .fh-tab:hover{color:var(--fh-text)}
 .fh-tab.on{color:var(--fh-text);border-bottom-color:var(--fh-brand)}
@@ -186,7 +186,7 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:var(--fh
 /* ---------- 14. Ask Freehand button (orange-only rotating ring) ---------- */
 @property --fga{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes fgaspin{to{--fga:360deg}}
-.fh-ask{display:inline-flex;padding:3.5px;border:0;border-radius:999px;background:conic-gradient(from var(--fga),#E85400,#FE6301 20%,#FF9A4D 45%,#FDBA74 55%,#FF9A4D 65%,#FE6301 85%,#E85400);animation:fgaspin 5s linear infinite;box-shadow:0 12px 28px -6px rgba(254,99,1,.55),0 4px 12px -4px rgba(254,99,1,.4),0 2px 6px rgba(15,23,42,.14);cursor:pointer}
+.fh-ask{display:inline-flex;padding:3px;border:0;border-radius:999px;background:conic-gradient(from var(--fga),#E85400,#FE6301 20%,#FF9A4D 45%,#FDBA74 55%,#FF9A4D 65%,#FE6301 85%,#E85400);animation:fgaspin 5s linear infinite;box-shadow:0 12px 28px -6px rgba(254,99,1,.55),0 4px 12px -4px rgba(254,99,1,.4),0 2px 6px rgba(15,23,42,.14);cursor:pointer}
 .fh-ask .in{display:flex;align-items:center;gap:8px;padding:10px 18px 10px 12px;border-radius:999px;background:#fff;color:var(--fh-text);font:600 var(--fh-fs-14) var(--fh-font)}
 .fh-ask .in .mk{width:18px;height:18px;fill:var(--fh-brand)} /* Freehand assistant mark: also used for Summary and Suggested rows */
 
@@ -634,6 +634,95 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:var(--fh
 <div class="rfb-sep"></div><div class="rfb-sec">Lane</div><div class="rfb-row">Lane name<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div class="rfb-row">Lot<span class="rfb-cnt">LOT-01 +2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div class="rfb-row">Status<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div class="rfb-sec">Source</div><div class="rfb-row">City<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div></div></div>
 </div>
 </section>
+
+<section class="sec"><h2>28. Second-level status pills</h2><p>When status sits inside a page tab (Payments › Blocked invoices) or inside a Section card, it is a row of single-select pills, not a second row of underline tabs. One pill is always on, "All" included. Short labels with a count; amounts go in the tooltip. The row scrolls sideways if it overflows; it never wraps.</p>
+<style>
+.fh-pills{display:flex;gap:8px;padding:12px 24px 0;overflow-x:auto;scrollbar-width:none}
+.fh-pill{display:inline-flex;align-items:center;gap:6px;height:var(--fh-h-pill);padding:0 10px;border:1px solid var(--fh-border);border-radius:var(--fh-r-pill);background:var(--fh-bg);color:var(--fh-text-helper);font:500 var(--fh-fs-14)/1.45 var(--fh-font);white-space:nowrap;flex:none;cursor:pointer}
+.fh-pill:hover{background:#F8FAFC;border-color:var(--fh-underline)}
+.fh-pill i{font-style:normal;color:var(--fh-text-meta);font-variant-numeric:tabular-nums}
+.fh-pill.on{background:var(--fh-brand-tint);border-color:var(--fh-brand-ring);color:var(--fh-brand-text);font-weight:600}
+.fh-pill.on i{color:var(--fh-brand-text)}
+</style>
+<div class="fh-tabs" role="tablist" aria-label="Payments views"><button class="fh-tab" role="tab" aria-selected="false">All payment files <span class="fh-cnt">4</span></button><button class="fh-tab on" role="tab" aria-selected="true">Blocked invoices <span class="fh-cnt">70</span></button><button class="fh-tab" role="tab" aria-selected="false">Ready to pay invoices <span class="fh-cnt">0</span></button></div>
+<div class="fh-pills" role="tablist" aria-label="Why invoices are blocked"><button class="fh-pill on" role="tab" aria-selected="true" title="103,120.00 SGD blocked">All <i>70</i></button><button class="fh-pill" role="tab" aria-selected="false" title="1,240.10 SGD blocked">Sending failed <i>3</i></button><button class="fh-pill" role="tab" aria-selected="false">Rejected by your ERP <i>2</i></button><button class="fh-pill" role="tab" aria-selected="false">Open dispute <i>4</i></button><button class="fh-pill" role="tab" aria-selected="false">Waiting for vendor start date <i>52</i></button></div>
+</section>
+
+<section class="sec"><h2>29. Section card (table inside a detail page, sheet or pop-up)</h2><p>The table sits in an outlined card with 24px page padding left and right. Never full width; same card in a side sheet or a pop-up. Card header: title, count chip, actions on the right. It may be one line with details where production does that ("Tracking # 1Z… · route · ship date"). Optional tools row: small search, one or two dropdowns, column or export icons, no full filter bar. Small pager in the card footer: range plus numbered pages ("…" past 7 pages), 10 per page, no rows-per-page or Go to. Add-ons: expandable rows (content inside uses the Compact table, 30), grouped rows, totals row, second-level pills (28).</p>
+<style>
+.fh-secwrap{padding:20px 24px;background:var(--fh-bg)}
+.fh-sec{border:1px solid var(--fh-divider);border-radius:var(--fh-r-card);background:var(--fh-bg);overflow:hidden}
+.fh-sech{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 12px}
+.fh-sech h3{margin:0;display:flex;align-items:center;gap:8px;min-width:0;font:600 var(--fh-fs-16)/1.45 var(--fh-font);color:var(--fh-text);white-space:nowrap}
+.fh-sech .lb{font:600 11px/1.45 var(--fh-font);letter-spacing:.06em;text-transform:uppercase;color:var(--fh-text-meta)}
+.fh-sech .mono{font:500 var(--fh-fs-14)/1.45 var(--fh-mono)}
+.fh-sech .ds{font:400 var(--fh-fs-14)/1.45 var(--fh-font);color:var(--fh-text-meta);overflow:hidden;text-overflow:ellipsis}
+.fh-sech .ds::before{content:"·";margin:0 8px 0 2px;color:var(--fh-underline)}
+.fh-sech .sp{flex:1}
+.fh-sect{display:flex;align-items:center;gap:8px;padding:0 16px 12px}
+.fh-sec table{width:100%;border-collapse:separate;border-spacing:0;border-top:1px solid var(--fh-divider)}
+.fh-sec th{height:38px;padding:0 var(--fh-cell-x);background:var(--fh-bg-th);border-bottom:1px solid var(--fh-divider);text-align:left;font:600 var(--fh-fs-12)/1.45 var(--fh-font);color:var(--fh-th-text);white-space:nowrap}
+.fh-sec td{height:var(--fh-h-row);padding:0 var(--fh-cell-x);border-bottom:1px solid var(--fh-row-line);font:400 var(--fh-fs-14)/1.45 var(--fh-font);color:var(--fh-text-cell);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fh-sec .r{text-align:right}
+.fh-sec tbody tr:hover>td{background:var(--fh-row-hover)}
+.fh-sec .xc{width:40px;padding-right:0;color:var(--fh-text-meta)}
+.fh-sec tr.xo>td,.fh-sec tr.xsub>td{background:#FFFAF5}
+.fh-sec tr.xsub>td{height:auto;padding-top:2px;padding-bottom:14px}
+.fh-sec tfoot td{background:var(--fh-bg-th);font-weight:600;border-bottom:0}
+.fh-secpg{display:flex;align-items:center;gap:12px;padding:8px 16px;border-top:1px solid var(--fh-divider);color:var(--fh-text-strong2);font:400 13px/1.45 var(--fh-font)}
+.fh-secpg .sp{flex:1}
+.fh-secpg button{width:28px;height:28px;border:1px solid var(--fh-border);border-radius:var(--fh-r-control);background:var(--fh-bg);display:inline-grid;place-items:center;color:var(--fh-text-strong2)}
+.fh-secpg button:disabled{opacity:.4}
+.fh-secpg button{width:auto;min-width:28px;padding:0 6px;font:500 13px/1.45 var(--fh-font)}
+.fh-secpg button.on{background:var(--fh-brand-tint);border-color:var(--fh-brand-ring);color:var(--fh-brand-text);font-weight:600}
+.fh-secpg svg{width:14px;height:14px}
+.fh-sec td.mono,.fh-cpt td.mono{font-family:var(--fh-mono);font-size:13px}
+.fh-sec .money{font-variant-numeric:tabular-nums}.fh-sec .ccy{color:var(--fh-text-faint);font-size:12px;margin-left:4px}
+</style>
+<div class="fh-secwrap"><div class="fh-sec">
+  <div class="fh-sech"><h3>4 shipments <span class="ds">11 charges</span></h3><span class="sp"></span><button class="fh-btn">Expand all</button></div>
+  <div class="fh-sect"><label class="fh-q" style="flex:none;width:260px;height:32px"><svg class="i"><use href="#i-search"/></svg><input type="search" placeholder="Find shipment by tracking #" aria-label="Find shipment by tracking number"></label></div>
+  <table><thead><tr><th class="xc"></th><th>Tracking #</th><th>Route</th><th>Ship date</th><th class="r">Charges</th><th class="r">Amount</th></tr></thead><tbody>
+  <tr class="xo"><td class="xc"><svg class="i"><use href="#i-chev"/></svg></td><td class="mono">1Z170W3W0315188755</td><td>EARTH CITY, MO → FLOWERY BRANCH, GA</td><td>Jul 7, 2026</td><td class="r">3</td><td class="r"><span class="money">48.85</span><span class="ccy">USD</span></td></tr>
+  <tr class="xsub"><td></td><td colspan="5"><div class="fh-cpt" style="max-width:520px"><div class="fh-cpth">Charges · 3 · 48.85 USD</div><div class="fh-cptw"><table><thead><tr><th>Charge</th><th>Code</th><th class="r">Amount</th></tr></thead><tbody><tr><td>Base freight</td><td class="mono">BASE</td><td class="r">44.00 USD</td></tr><tr><td>Fuel surcharge</td><td class="mono">FSC</td><td class="r">11.00 USD</td></tr><tr><td>Discount</td><td class="mono">DISC</td><td class="r">−6.15 USD</td></tr></tbody></table></div></div></td></tr>
+  <tr><td class="xc"><svg class="i"><use href="#i-chevr"/></svg></td><td class="mono">1Z170W3W0315188762</td><td>EARTH CITY, MO → DALLAS, TX</td><td>Jul 8, 2026</td><td class="r">2</td><td class="r"><span class="money">31.20</span><span class="ccy">USD</span></td></tr>
+  </tbody></table>
+  <div class="fh-secpg"><span>1–10 of 44</span><span class="sp"></span><button disabled aria-label="Previous page"><svg class="i"><use href="#i-chevl"/></svg></button><button class="on" aria-current="page">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button aria-label="Next page"><svg class="i"><use href="#i-chevr"/></svg></button></div>
+</div>
+<div class="fh-sec" style="margin-top:20px">
+  <div class="fh-sech"><h3><span class="lb">Tracking #</span><span class="mono">1Z170W3W0315188755</span><span class="ds">EARTH CITY, MO → FLOWERY BRANCH, GA · Shipped Jul 7, 2026</span></h3></div>
+  <table><thead><tr><th>#</th><th>Charge code</th><th>Billed description</th><th class="r">Amount</th><th class="r">Expected</th><th>Audit</th></tr></thead><tbody>
+  <tr><td>1</td><td class="mono">BASE</td><td>Base freight</td><td class="r">44.00 USD</td><td class="r">44.00 USD</td><td><span class="fh-b t-ok">Pass</span></td></tr>
+  <tr><td>2</td><td class="mono">FSC</td><td>Fuel surcharge</td><td class="r">11.00 USD</td><td class="r">9.68 USD</td><td><span class="fh-b t-bad">Fail</span></td></tr>
+  </tbody><tfoot><tr><td colspan="3">Total</td><td class="r">55.00 USD</td><td class="r">53.68 USD</td><td></td></tr></tfoot></table>
+</div></div>
+</section>
+
+<section class="sec"><h2>30. Compact table (inside an expanded row, a widget or a popover)</h2><p>Small and dense: 32px rows, 13px text, a light 30px header (or none where production has none). No checkbox, pager or sorting; a "View all" link instead of a pager. Inside an expanded row it sits under the tinted open row (see 29). Inside a dashboard widget it fills the widget with no border of its own. Inside a popover it opens from a cell chip. Keep production's line structure: one-line content stays on one line and truncates with a tooltip.</p>
+<style>
+.fh-cpt{width:100%}
+.fh-cpth{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:600 11px/1.45 var(--fh-font);letter-spacing:.06em;text-transform:uppercase;color:var(--fh-text-meta)}
+.fh-cptw{border:1px solid var(--fh-divider);border-radius:var(--fh-r-control);overflow:hidden;background:var(--fh-bg)}
+.fh-cpt table{width:100%;border-collapse:separate;border-spacing:0;border:0}
+.fh-cpt th{height:30px;padding:0 10px;background:var(--fh-bg-th);border-bottom:1px solid var(--fh-divider);font:600 var(--fh-fs-12)/1.45 var(--fh-font);color:var(--fh-th-text);text-align:left}
+.fh-cpt td{height:32px;padding:0 10px;border-bottom:1px solid var(--fh-row-line);font:400 13px/1.45 var(--fh-font);color:var(--fh-text-cell);white-space:nowrap;background:var(--fh-bg)}
+.fh-cpt tbody tr:last-child td{border-bottom:0}
+.fh-cpt .r{text-align:right}
+.fh-wd{border:1px solid var(--fh-divider);border-radius:var(--fh-r-card);padding:16px;background:var(--fh-bg);max-width:640px}
+.fh-wd .fh-cpth{font:600 15px/1.45 var(--fh-font);letter-spacing:0;text-transform:none;color:var(--fh-text);margin-bottom:12px}
+.fh-wd .fh-cpth a{margin-left:auto;font:500 13px/1.45 var(--fh-font);color:var(--fh-text-strong2);text-decoration:underline;text-decoration-color:var(--fh-underline);text-underline-offset:3px}
+.fh-wd .fh-cpth a:hover{color:var(--fh-brand);text-decoration-color:var(--fh-brand)}
+.fh-wd .fh-cptw{border:0;border-radius:0;border-top:1px solid var(--fh-divider);margin:0 -16px -16px}
+.fh-wd .fh-cpt td:first-child,.fh-wd .fh-cpt th:first-child{padding-left:16px}
+.fh-wd .fh-cpt td:last-child,.fh-wd .fh-cpt th:last-child{padding-right:16px}
+</style>
+<div class="fh-wd"><div class="fh-cpt"><div class="fh-cpth">Top catches this period<a href="#">View all exceptions →</a></div><div class="fh-cptw"><table><thead><tr><th>Vendor</th><th>What was caught</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody>
+<tr><td><b>UPS Singapore</b></td><td>Duplicate charge across invoices</td><td class="r">373,322.00 USD</td><td><span class="fh-b t-ok">Approved</span></td></tr>
+<tr><td><b>UPS Singapore</b></td><td>Rate comparison for TCB</td><td class="r">5,370.00 USD</td><td><span class="fh-b t-bad">In dispute</span></td></tr>
+<tr><td><b>FedEx US</b></td><td>Rate comparison for brokerage fee</td><td class="r">1,010.00 USD</td><td><span class="fh-b t-warn">Exception open</span></td></tr>
+</tbody></table></div></div></div>
+</section>
+
 </main>
 </body>
 </html>

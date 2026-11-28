@@ -78,7 +78,7 @@
   /* sizes */
   --fh-h-control: 36px;  /* buttons, search, dropdowns, icon buttons */
   --fh-h-pill: 28px;     /* pill-shaped chips; status filters are tabs since Nov 3 */
-  --fh-h-tab: 38px;      /* status tabs (list pages) and record tabs (detail pages) */
+  --fh-h-tab: 40px;      /* status tabs (list pages) and record tabs (detail pages); was 38, Nov 24 2026 */
   --fh-h-pager: 32px;    /* pager buttons */
   --fh-h-badge: 22px;
   --fh-h-th: 40px;
