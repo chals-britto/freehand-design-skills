@@ -62,7 +62,7 @@ button.co-chip:focus-visible{outline:2px solid #7F46B0;outline-offset:1px}
 
 /* P6 Ceiling price tag — proposed, pending design review */
 /* on a status badge: <span class="bo-b ceil-t">Ceiling price 2,450</span> */
-.bo-b.ceil-t{background:#FDECEF;color:#A3122F}
+.bo-b.ceil-t{background:#FCE7F3;color:#9D174D;box-shadow:inset 0 0 0 1px #FBCFE8}   /* P35 pink: a limit */
 
 
 /* P7 Bid amount field — proposed, pending design review */
@@ -170,7 +170,7 @@ button.co-chip:focus-visible{outline:2px solid #7F46B0;outline-offset:1px}
 .bd-note.optn{background:#EFF6FF;border:1px solid var(--fh-info-ring);color:var(--fh-info-fg)}   /* opted out */
 .bd-optw > :not(.bd-note){opacity:.55;pointer-events:none}
 .bd-note.rm-n{align-items:flex-start;margin:0 0 12px;font-size:13px}                 /* rate match */
-.bd-note.rm-req{background:#FFFAEB;color:#B54708;border:1px solid #FEDF89}
+.bd-note.rm-req{background:#F5F0FA;color:#663892;border:1px solid #E8DDF3}   /* P35 purple: the shipper asks */
 .bd-note.rm-acc{background:var(--fh-ok-bg);color:var(--fh-ok-fg);border:1px solid var(--fh-ok-ring)}
 .bd-note.rm-rej{background:var(--fh-bad-bg);color:#A3122F;border:1px solid var(--fh-bad-ring)}
 
@@ -192,11 +192,11 @@ button.co-chip:focus-visible{outline:2px solid #7F46B0;outline-offset:1px}
 
 /* P16 Rate match (banner, tag, chip, column ✓ / ✕) — proposed, pending design review */
 /* banner: P14 .bd-note.rm-n variants */
-.bo-b.rm-b.rm-req{background:#FFFAEB;color:#B54708}
+.bo-b.rm-b.rm-req{background:#F5F0FA;color:#663892;box-shadow:inset 0 0 0 1px #E8DDF3}
 .bo-b.rm-b.rm-acc{background:var(--fh-ok-bg);color:var(--fh-ok-fg)}
 .bo-b.rm-b.rm-rej{background:var(--fh-bad-bg);color:#A3122F}
 .rm-mk{display:inline-grid;place-items:center;flex:none;margin-right:6px}
-.rm-mk.rm-req{color:#B54708} .rm-mk.rm-acc{color:#16A34A} .rm-mk.rm-rej{color:#D4183D}
+.rm-mk.rm-req{color:#663892} .rm-mk.rm-acc{color:#16A34A} .rm-mk.rm-rej{color:#D4183D}
 .gt-act.rm-td .rm-cl{display:flex;align-items:center;justify-content:flex-end;gap:8px}
 .gt-act.rm-td .rm-a{width:76px;display:inline-flex;gap:6px}
 .rm-ib.bo-ib2{width:28px;height:28px;border:1px solid var(--fh-border);border-radius:6px;background:var(--fh-bg)}
@@ -381,3 +381,19 @@ button.co-chip:focus-visible{outline:2px solid #7F46B0;outline-offset:1px}
 .lx:focus-within{border-color:#FF7224;box-shadow:inset 0 0 0 1px #FF7224}
 .col-btn{display:inline-flex;align-items:center;gap:6px;height:32px;box-sizing:border-box;padding:0 10px;border:1px solid #DCDFE4;border-radius:6px;background:#fff;font:600 13px/19px Inter,system-ui,sans-serif;color:#334155;box-shadow:0 2px 0 rgba(15,23,42,.05);cursor:pointer}
 .col-btn svg{width:16px;height:16px}                                          /* Lucide columns-3 + count of columns shown */
+
+
+/* P35 Status badge palette (Procure) — agreed Dec 3, 2026 */
+/* <span class="bo-b t-cy">Scheduled</span>  lifecycle: t-cy upcoming → t-info running → t-ind closing → t-ok done */
+.bo-b{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font:500 12px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.bo-b.t-cy{background:#CFFAFE;color:#155E75;box-shadow:inset 0 0 0 1px #A5F3FC}     /* Scheduled, Queued */
+.bo-b.t-info{background:#DBEAFE;color:#1E40AF;box-shadow:inset 0 0 0 1px #BFDBFE}   /* Ongoing, In progress */
+.bo-b.t-ind{background:#E0E7FF;color:#3730A3;box-shadow:inset 0 0 0 1px #C7D2FE}    /* Ended, Finalizing */
+.bo-b.t-ok{background:#DCFCE7;color:#166534;box-shadow:inset 0 0 0 1px #BBF7D0}     /* Completed, Accepted, Active, Uploaded, Shared */
+.bo-b.t-teal{background:#CCFBF1;color:#115E59;box-shadow:inset 0 0 0 1px #99F6E4}   /* Allocated · N lanes */
+.bo-b.t-warn{background:#FEF3C7;color:#92400E;box-shadow:inset 0 0 0 1px #FDE68A}   /* Pending, Missing, Paused */
+.bo-b.t-org{background:#FFEDD5;color:#9A3412;box-shadow:inset 0 0 0 1px #FED7AA}    /* Partially accepted, Rejected (rows) */
+.bo-b.t-bad{background:#FEE2E2;color:#B91C1C;box-shadow:inset 0 0 0 1px #FCA5A5}    /* Failed, Declined */
+.bo-b.t-co{background:#F5F0FA;color:#663892;box-shadow:inset 0 0 0 1px #E8DDF3}     /* Counter-offer, Rate match requested */
+.bo-b.t-mute{background:#F1F5F9;color:#334155;box-shadow:inset 0 0 0 1px #E2E8F0}   /* Round N, Proposal N, Cancelled, Inactive, You, Not participated, No action taken, Taken by another carrier */
+/* reserved, not used yet: .bo-b.t-lime{background:#ECFCCB;color:#3F6212;box-shadow:inset 0 0 0 1px #D9F99D}  New / Updated */
