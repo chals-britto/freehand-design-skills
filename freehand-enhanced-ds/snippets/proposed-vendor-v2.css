@@ -250,13 +250,101 @@ button.co-chip:focus-visible{outline:2px solid #7F46B0;outline-offset:1px}
 .fu-empty.pe-err{flex:1 1 auto;padding:96px 16px}
 
 
-/* P22 Failed-save toast — proposed, pending design review */
-/* error tone of the toast as built (production style; Enhanced vs production toast still open). Title "Changes not saved", detail "Your draft is still here. Try again in a moment." */
-.tst{position:fixed;z-index:50;top:60px;right:16px;width:320px;display:flex;align-items:flex-start;gap:12px;padding:16px 16px 16px 20px;
-  background:var(--fh-bg);border:1px solid var(--fh-divider);border-radius:8px;overflow:hidden;
-  box-shadow:0 10px 15px -3px rgba(15,23,42,.1),0 4px 6px -4px rgba(15,23,42,.1)}
-.tst::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc)}
-.tst.tone-error{--tc:#DC2626;background:#FEF2F2;border-color:#FECACA}
-.tst .tic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#fff}
-.tst .tx b{font-size:14px;font-weight:600}
-.tst .tx span{font-size:14px;color:var(--fh-text-helper)}
+/* P22 Failed-save toast — an error toast in the P23 style: "Changes not saved" · "Your draft is still here. Try again in a moment." Stays until closed. */
+
+/* P23 Procure toast — decided Dec 2, 2026 (Charles). Markup:
+   <div class="tst2-w" role="region" aria-label="Notifications">
+     <div class="tst2 success|info|warning|error" role="status|alert"><svg class="tic2">…</svg>
+       <div class="tx"><b>Title</b><span>Message</span><button class="ln">Open upload center</button></div>
+       <button class="x" aria-label="Dismiss">×</button></div></div>
+   Timing: success/info 6s, warning 8s, with action 12s, error stays; hover pauses; 3 at most, newest at the bottom. */
+.tst2-w{position:fixed;top:64px;right:16px;z-index:140;width:340px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.tst2{pointer-events:auto;display:flex;gap:12px;align-items:flex-start;box-sizing:border-box;padding:14px 14px 14px 16px;background:#fff;border:1px solid #E2E8F0;border-radius:8px;
+  box-shadow:0 8px 24px rgba(15,23,42,.12),0 1px 2px rgba(15,23,42,.06);font:400 13px/19px Inter,system-ui,sans-serif;color:#475569;animation:tst2in .18s ease-out}
+@keyframes tst2in{from{opacity:0;transform:translateY(-6px)}}
+.tst2 .tic2{flex:none;width:18px;height:18px;margin-top:1px}
+.tst2.success .tic2{color:#16A34A}.tst2.info .tic2{color:#2563EB}.tst2.warning .tic2{color:#CA8A04}.tst2.error .tic2{color:#D4183D}
+.tst2 .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tst2 .tx b{font-size:14px;line-height:20px;font-weight:600;color:#0F172A}
+.tst2 .ln{align-self:flex-start;margin-top:6px;padding:0;border:0;background:none;font:600 13px/18px Inter,system-ui,sans-serif;color:#0F172A;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tst2 .ln:hover{color:#FE6301}
+.tst2 .x{flex:none;width:20px;height:20px;padding:0;border:0;border-radius:4px;background:none;color:#64748B;display:grid;place-items:center;cursor:pointer}
+.tst2 .x:hover{background:#F1F5F9;color:#0F172A}
+
+/* ===== Tabs version (Dec 2, 2026) — P24 to P33. Source: Tabs prototype https://claude.ai/artifact/L47AtXLncDQpXjSsXQaDQy ===== */
+
+/* P24 Event tab row — under the event header (header has no bottom border when the row follows) */
+.ev-tabs{display:flex;align-items:stretch;gap:24px;height:40px;box-sizing:border-box;padding:0 24px;border-bottom:1px solid #E2E8F0;background:#fff}
+.ev-tab{display:inline-flex;align-items:center;gap:6px;padding:0 2px;margin-bottom:-1px;border-bottom:2px solid transparent;font:500 14px Inter,system-ui,sans-serif;color:#64748B;text-decoration:none;white-space:nowrap;cursor:pointer}
+.ev-tab:hover{color:#0F172A}
+.ev-tab:focus-visible{outline:2px solid #FE6301;outline-offset:-2px}
+.ev-tab[aria-current="page"]{color:#0F172A;border-bottom-color:#FE6301;cursor:default}
+.ev-tab[aria-disabled="true"]{color:#94A3B8;cursor:not-allowed}      /* + 12px Lucide lock, reason in the tooltip */
+.ev-tabs .sp{flex:1}                                                   /* Lanes | Table switch (P2) after it, Bidding only */
+
+/* P25 Proposal strip — 40px; every control 32px with 4px above and below */
+.prop-strip{display:flex;align-items:flex-end;gap:8px;height:40px;box-sizing:border-box;padding:0 16px 0 4px;background:#F1F5F9;border-bottom:1px solid #E2E8F0}
+.prop-strip .prop-tabs{display:flex;align-items:flex-end;height:36px}
+.prop-strip .prop-tab{height:36px;box-sizing:border-box;padding:0 14px 2px;display:inline-flex;align-items:center;gap:8px;font:500 13px Inter,system-ui,sans-serif;color:#475569;border-radius:8px 8px 0 0}
+.prop-strip .prop-tab[aria-selected="true"]{background:#fff;border:1px solid #E2E8F0;border-bottom:0;color:#0F172A;font-weight:600}
+.prop-strip > .ctl{align-self:flex-start;margin-top:4px;height:32px;box-sizing:border-box}   /* Bid via Excel, switch, Rank legend, search, Columns */
+.prop-strip > .dv{align-self:flex-start;margin-top:10px;width:1px;height:20px;background:#CBD5E1}
+.prop-strip > .sp{flex:1}                                              /* left = actions, right = view controls */
+
+/* P26 Event & gating cards */
+.eg-cards{display:flex;flex-direction:column;gap:16px}
+.eg-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.eg-card{border-radius:14px;border:1px solid rgba(226,232,240,.8);background:#fff;padding:16px;box-shadow:0 1px 2px 0 rgb(0 0 0/.05);min-width:0}
+.eg-card h3{margin:0 0 6px;font:600 16px/24px Inter,system-ui,sans-serif;color:#0F172A}
+.eg-card dl{margin:0;display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr)}
+.eg-card dt,.eg-card dd{margin:0;padding:9px 0;border-bottom:1px solid #F1F5F9;font-size:14px}
+.eg-card dt{color:#64748B;padding-right:16px}
+.eg-card dd{color:#0F172A}
+.eg-card dt:last-of-type,.eg-card dd:last-of-type{border-bottom:0}
+.eg-hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 12px}   /* Terms card title + acceptance */
+.eg-acc{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#64748B;white-space:nowrap}
+.eg-acc b{font-weight:600;color:#0F172A}
+.eg-ok{width:20px;height:20px;border-radius:50%;background:#ECFDF3;color:#067647;display:inline-grid;place-items:center}
+.eg-map{width:260px;display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:1px solid #E2E8F0;font-size:13px}
+.eg-map button{border:0;background:none;text-align:left;padding:5px 8px;border-radius:6px;color:#475569;white-space:nowrap;position:relative;cursor:pointer}
+.eg-map button.on{background:#FFF7ED;color:#C2410C;font-weight:500}
+.eg-map button.on::before{content:"";position:absolute;left:-13px;top:4px;bottom:4px;width:2px;border-radius:2px;background:#FE6301}
+
+/* P27 Status chips (Awarded lanes, Upload center) */
+.st-chips{display:flex;gap:8px;flex-wrap:wrap}
+.st-chip{height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:999px;border:1px solid #E5E7EB;background:#fff;font:500 13px Inter,system-ui,sans-serif;color:#475569;cursor:pointer;white-space:nowrap}
+.st-chip:hover{border-color:#CBD5E1;color:#0F172A}
+.st-chip[aria-checked="true"]{border-color:#FDBA74;background:#FFF7ED;color:#C2410C}
+.st-chip .cnt{font-size:12px;opacity:.8}
+
+/* P28 Activity log grouped list */
+.ac-box{margin-top:8px;width:min(560px,100%);border:1px solid #E5E7EB;border-radius:8px;overflow:hidden;font-size:13px;color:#0F172A;background:#fff}
+.acb-hd{background:#F8FAFC;color:#64748B;font-size:12px;font-weight:500;padding:6px 12px}
+.acb-2{display:flex;justify-content:space-between;gap:16px}
+.acb-r{padding:6px 12px;border-top:1px solid #F1F5F9}
+.acb-r .num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.acb-r em{font-style:normal;color:#94A3B8;margin-left:4px;font-size:12px}
+.acb-grid{display:grid;grid-template-columns:1fr 1fr}
+.acb-grid > span{padding:6px 12px;border-top:1px solid #F1F5F9;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acb-grid > span:nth-child(2n){border-left:1px solid #F1F5F9}
+.acb-ft{padding:6px 12px;border-top:1px solid #F1F5F9}
+.acb-ft button{padding:0;border:0;background:none;font-size:12px;color:#334155;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* P29 File chip */
+.file-chip{position:relative;display:flex;align-items:center;gap:6px;max-width:300px;height:28px;padding:0 10px;border:1px solid #DCDFE4;border-radius:999px;background:#fff;font:400 12px/1.45 Inter,system-ui,sans-serif;color:#0F172A;cursor:pointer;overflow:hidden}
+.file-chip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* P31 Event chat button — bottom-left of the event area (the event column is position:relative) */
+.ev-chat-w{position:absolute;left:16px;bottom:16px;z-index:65}
+.ev-chat-b{position:relative;width:44px;height:44px;border:0;border-radius:999px;background:#0F172A;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(15,23,42,.35);cursor:pointer}
+.ev-chat-b[aria-expanded="true"]{background:#FE6301}
+.has-footer .ev-chat-w{bottom:4px}                  /* centred in a 52px table footer; the footer's left content gets padding-left:76px */
+
+/* P32 Rank legend button */
+.rank-legend{height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border:0;background:none;font:500 13px Inter,system-ui,sans-serif;color:#334155;cursor:pointer;white-space:nowrap}
+.rank-legend svg{width:16px;height:16px;color:#64748B}
+.rank-legend u{text-decoration-color:#94A3B8;text-underline-offset:3px}
+.rank-legend:hover u{text-decoration-color:#334155}
+
+/* P33 Lane panel total — right after the charges; sticky only when the charges scroll */
+.lane-panel .charges + .lane-total{position:sticky;bottom:0;margin-top:16px;border-top:1px solid #E2E8F0;background:#F8FAFC}
